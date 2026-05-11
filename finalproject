@@ -105,11 +105,15 @@
                 </h1>
                 
                 <h2 class="text-xl sm:text-2xl font-light text-slate-600 mt-6 border-l-4 border-pink-300 pl-6">
-                    A Sociological Analysis of <br class="hidden sm:block"/>Dobbs v. Jackson Women's Health Organization
-                </h2>
-                
-                <div class="mt-12">
-                    <a href="#analysis" class="glass-panel px-10 py-5 text-sm font-semibold tracking-widest uppercase transition-all duration-300 hover:bg-white/60 rounded-full group inline-flex items-center text-slate-800">
+            A Sociological Analysis of <br class="hidden sm:block"/>Dobbs v. Jackson Women's Health Organization
+        </h2>
+        
+        <div class="mt-8 inline-flex items-center px-5 py-2 rounded-full bg-white/60 border border-pink-200 text-[10px] sm:text-xs font-bold text-pink-600 uppercase tracking-widest shadow-sm">
+            Jesus Portugal Vera <span class="mx-3 text-slate-300">|</span> Political Science Major / Minor in Sociology
+        </div>
+
+        <div class="mt-12">
+            <a href="#analysis" class="glass-panel px-10 py-5 text-sm font-semibold tracking-widest uppercase transition-all duration-300 hover:bg-white/60 rounded-full group inline-flex items-center text-slate-800">
                         Explore Findings
                         <svg class="w-4 h-4 ml-3 transition-transform group-hover:translate-y-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
                     </a>
@@ -175,11 +179,6 @@
                     
                     <div class="p-8 border-l-4 border-pink-400 bg-pink-50/30 rounded-r-3xl mb-10 italic text-slate-800">
                         "What does Dobbs reveal about secularization limits in America, and how do religious moral structures benefit and inhibit applied application through legally sanctioned practices within a formally secular state?"
-                    </div>
-
-                    <!-- Author Byline Added -->
-                    <div class="mb-10 inline-flex items-center px-5 py-2 rounded-full bg-white/60 border border-pink-200 text-xs font-bold text-pink-600 uppercase tracking-widest shadow-sm">
-                        Jesus Portugal Vera <span class="mx-3 text-slate-300">|</span> Political Science Major / Minor in Sociology
                     </div>
 
                     <!-- Link to Source Added -->

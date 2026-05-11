@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dobbs v. Jackson: A Sociological Analysis</title>
+
+    <!-- Tailwind CSS for UI -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Three.js for 3D Environment -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <!-- GSAP for Smooth Scroll Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            /* Pastel gradient theme colors */
+            --bg-start: #fdfbfb;
+            --bg-end: #ebedee;
+            --accent-pink: #f472b6;
+            --accent-purple: #a78bfa;
+        }
+        
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(to bottom, var(--bg-start), var(--bg-end));
+            color: #334155;
+            overflow-x: hidden;
+        }
+
+        #webgl-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Glassmorphism Utilities */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+            border-radius: 24px;
+        }
+
+        .text-glow {
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-pink);
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after { width: 100%; }
+    </style>
+</head>
+<body class="antialiased selection:bg-pink-100 selection:text-pink-600">
+
+    <!-- Top Navigation Tabs -->
+    <nav class="fixed top-0 w-full z-50 bg-white/30 backdrop-blur-lg border-b border-white/40 px-8 py-4 flex justify-center gap-6 sm:gap-12 md:gap-16">
+        <a href="#analysis" class="nav-link text-[10px] sm:text-xs font-bold uppercase tracking-widest text-slate-700">Analysis Overview</a>
+        <a href="#full-paper" class="nav-link text-[10px] sm:text-xs font-bold uppercase tracking-widest text-slate-700">Analytical Paper</a>
+        <a href="#citations" class="nav-link text-[10px] sm:text-xs font-bold uppercase tracking-widest text-slate-700">Citations</a>
+    </nav>
+
+    <canvas id="webgl-canvas"></canvas>
+
+    <main class="relative z-10 flex flex-col items-center w-full pt-24 pb-32 px-6">
+        
+        <!-- Hero Section -->
+        <section class="min-h-[85vh] flex flex-col justify-center items-start w-full max-w-6xl">
+            <div class="space-y-4 max-w-4xl">
+                <h1 class="text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-black tracking-tighter leading-tight text-glow uppercase text-slate-900">
+                    Sociology<br/>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-pink-400 to-purple-400">In Religion</span><br/>
+                    Final Project
+                </h1>
+                
+                <h2 class="text-xl sm:text-2xl font-light text-slate-600 mt-6 border-l-4 border-pink-300 pl-6">
+                    A Sociological Analysis of <br class="hidden sm:block"/>Dobbs v. Jackson Women's Health Organization
+                </h2>
+                
+                <div class="mt-12">
+                    <a href="#analysis" class="glass-panel px-10 py-5 text-sm font-semibold tracking-widest uppercase transition-all duration-300 hover:bg-white/60 rounded-full group inline-flex items-center text-slate-800">
+                        Explore Findings
+                        <svg class="w-4 h-4 ml-3 transition-transform group-hover:translate-y-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <div id="analysis" class="w-full max-w-5xl space-y-32 mt-20">
+            
+            <!-- Section 1: Intro -->
+            <section class="glass-panel p-10 sm:p-16 gs-reveal">
+                <h3 class="text-3xl md:text-4xl font-bold mb-8 text-slate-900">The Event & The Intersection</h3>
+                <div class="prose prose-lg max-w-none text-slate-600 font-light leading-relaxed">
+                    <p>
+                        The 2022 Supreme Court decision of Dobbs v. Jackson Women's Health Organization acts as a profound sociological and religious event. In many ways, the ruling demonstrates the intersection of religion and the state - specifically, the government of the United States - in spite of the various efforts of the past to seemingly divide the nation on the basis of religious belief. Despite the widespread sociological view of the secularization of society, the question of whether religion continues to play a significant role in the United States and its policies is still present. By the decision of the Supreme Court, the ruling of Roe v. Wade was to be overturned, returning power to each individual state to create laws regarding issues like abortion. The ruling was covered massively on all of the major news platforms in the United States, solidifying its status as a topic of significant discussion within mainstream American society (NYT, Washington Post, PBS, NPR, CNN, Fox News).
+                    </p>
+                </div>
+            </section>
+
+            <!-- Section 2: Architecture -->
+            <section class="glass-panel p-10 sm:p-16 gs-reveal ml-0 md:ml-16">
+                <h3 class="text-3xl md:text-4xl font-bold mb-8 text-slate-900">The Religious Architecture of Dobbs</h3>
+                <div class="prose prose-lg max-w-none text-slate-600 font-light leading-relaxed">
+                    <p class="mb-6">
+                        Whether religion is associated with Dobbs is a compelling inquiry. The contemporary pro-life movement draws heavily from evangelical Protestant and Catholic understandings regarding the sanctity of life.
+                    </p>
+                    <p>
+                        Religious institutions, such as the U.S. Conference of Catholic Bishops and organizations like the Alliance Defending Freedom, have mobilized voters and influenced judicial nomination criteria for years. They have rendered abortion a moral, religious issue rather than narrowly legal or medical. Consequently, phrases like "life begins at conception" and "God's design" permeate public discourse. While the Court's opinion is framed legally, the social movement propelling it originates from an inescapably religious foundation.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Section 3: Frameworks -->
+            <section class="glass-panel p-10 sm:p-16 gs-reveal">
+                <h3 class="text-3xl md:text-4xl font-bold mb-10 text-slate-900">Theoretical Perspectives</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-white/40 p-8 rounded-3xl border border-white/60">
+                        <h4 class="text-xl font-bold text-pink-500 mb-3">Karl Marx</h4>
+                        <p class="text-sm leading-relaxed">Religion as an ideology—a social glue legitimizing power. Religious conceptions override secular law, impacting material realities for women.</p>
+                    </div>
+                    <div class="bg-white/40 p-8 rounded-3xl border border-white/60">
+                        <h4 class="text-xl font-bold text-purple-500 mb-3">Max Weber</h4>
+                        <p class="text-sm leading-relaxed">Religion connecting to societal end products. Voting patterns established political coalitions, creating alignment on the Supreme Court.</p>
+                    </div>
+                    <div class="bg-white/40 p-8 rounded-3xl border border-white/60">
+                        <h4 class="text-xl font-bold text-pink-500 mb-3">Émile Durkheim</h4>
+                        <p class="text-sm leading-relaxed">Collective effervescence. Mass pro-life rallies and prayer vigils sustain movement energy through shared objective sentiment.</p>
+                    </div>
+                    <div class="bg-white/40 p-8 rounded-3xl border border-white/60">
+                        <h4 class="text-xl font-bold text-purple-500 mb-3">Grace Davie</h4>
+                        <p class="text-sm leading-relaxed">Believing without belonging. Modernization alters rather than removes religion; religious views trend toward secular application in law.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 4: The Big Question -->
+            <section class="glass-panel p-10 sm:p-16 gs-reveal">
+                <h3 class="text-3xl md:text-4xl font-bold mb-8 text-slate-900">The Big Question</h3>
+                <div class="prose prose-lg max-w-none text-slate-600 font-light leading-relaxed">
+                    <p class="mb-8">
+                        The immediate effect of Dobbs on American society was transformative. Within days, states drafted restrictions and bans. Healthcare networks, political offices, and medical access were deeply impacted, exacerbating overly-partisan institutions. Coast-to-coast public protests highlighted abortion as one of the most divisive social issues in modern American life.
+                    </p>
+                    
+                    <div class="p-8 border-l-4 border-pink-400 bg-pink-50/30 rounded-r-3xl mb-10 italic text-slate-800">
+                        "What does Dobbs reveal about secularization limits in America, and how do religious moral structures benefit and inhibit applied application through legally sanctioned practices within a formally secular state?"
+                    </div>
+
+                    <!-- Author Byline Added -->
+                    <div class="mb-10 inline-flex items-center px-5 py-2 rounded-full bg-white/60 border border-pink-200 text-xs font-bold text-pink-600 uppercase tracking-widest shadow-sm">
+                        Jesus Portugal Vera <span class="mx-3 text-slate-300">|</span> Political Science Major / Minor in Sociology
+                    </div>
+
+                    <!-- Link to Source Added -->
+                    <div class="flex justify-start mb-10">
+                        <a href="https://www.americanbar.org/groups/crsj/resources/on-demand/dobbs-whats-religion-got-do-it/" target="_blank" class="glass-panel px-6 py-3 text-xs font-bold uppercase tracking-widest hover:bg-white/80 transition-all flex items-center group">
+                            Read Full Source Analysis
+                            <svg class="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </a>
+                    </div>
+
+                    <p>
+                        For fifty years, abortion has been a hot point issue for contending political views, but until now relatively little attention has been given to the religious freedom implications of government associating itself with a particular view as to when life begins. Remarkably, in a term in which religious freedom and religious liberty was a theme of several cases, neither the majority opinion nor the dissent in Dobbs touched on those implications.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Section 5: Analytical Paper -->
+            <section id="full-paper" class="glass-panel p-10 sm:p-16 gs-reveal scroll-mt-24">
+                <h3 class="text-3xl md:text-4xl font-bold mb-10 text-slate-900 border-b border-pink-200 pb-4">Analytical Paper: Religion and the State</h3>
+                <div class="prose prose-lg max-w-none text-slate-600 font-light leading-relaxed space-y-6">
+                    <p><span class="text-4xl font-bold text-pink-400 float-left mr-2 mt-1">T</span>he 2022 Supreme Court decision in the case of Dobbs v. Jackson Women’s Health Organization represents a major transformation of the United States law and society. By eliminating the ruling of Roe v. Wade, the decision voided nearly 50 years of federal protections of abortion rights in the United States. Though this case is often described as one about the law, the decision of the Supreme Court is the result of a long history of the intertwining of religion and power in the nation. From a sociological perspective, the decision of Dobbs represents the continued influence of religion within a secular nation. As a result, the case helps to demonstrate how religion has endured into the modern day, and transformed into a powerful force within the United States.</p>
+                    <p>Although the ruling in the Dobbs case is relatively recent, the development of the issue of abortion as being related to religion occurred over time after the Roe v. Wade decision. The efforts of religious groups to incorporate the concept of abortion into religion and as an issue within politics over time led to the topic becoming a major issue in the nation. Such efforts can be understood through the framework of sociology professor Max Weber and his understanding of the relationship between religion and politics. For instance, the religion of the nation has attempted to incorporate its beliefs regarding the value of life into political goals, such as those related to abortion and the judiciary. Even beyond the development of the issue within the nation and its relationship to religion, the ruling of the Supreme Court in the Dobbs case reflects the significance of such developments. As discussed in a journal published in the Journal of the American Academy of Religion, for instance, the ruling on abortion in the Dobbs case represents a development of the concept of religion within the nation and its laws. Thus, the ruling is reflective of the historical movements of the nation towards incorporating religious concepts into the government. Additionally, the relationship of religion to the ruling of the Supreme Court can also be understood through the framework of sociologist Karl Marx and his ideas regarding religion and ideology. Marx believed that religion was often used to justify existing power relationships within society and their impacts upon individuals. Thus, the relationship of religion to the judiciary of the United States indicates that religious beliefs contributed to the development of significant legal changes and their impacts upon individuals within the nation.</p>
+                    <p>The current context of the Dobbs case demonstrates the role of religion in today’s society. The reaction to this ruling by the American public was immediate and divided along many lines. Sociological research can shed light on these divisions within the American public. One research study published recently examined the attitudes of the public regarding the ruling of the Dobbs case. The study discovered that the opinion of the public was correlated with both their level of religiosity and their political ideology (Springer study on Dobbs attitudes). Those who were religious were more likely to support the ruling that advocated for restrictions to be placed upon abortion rights, while those who were not religious were more likely to be against such restrictions. Thus, it is clear that religion is still a factor in the formation of public attitudes. Sociologist Émile Durkheim believed in the concept of collective identity. Religious communities form the beliefs of their members and develop a sense of identity within those groups through their practices. Such practices may include religious gatherings, religious activism, and demonstrations. Thus, the influence of religion within the formation of beliefs regarding the Dobbs case is indicative of this idea of forming a collective identity within that religion. In contrast with the predictions of theories like the secularization theory, religion is still influential within the United States. Grace Davie has written on the idea that while the modern world has progressed and become secularized, religion has persisted in transformed forms. Such beliefs are still active within the United States, even within a constitution that separates church and state. Though the various religions of the world have different views on abortion, it is the influence of certain religions within the United States that have had an impact upon the political world. Thus, although there are diverse views among individual religions, it is the influence of specific religious views within a diverse society that creates the power that certain religions have within the political world.</p>
+                    <p>The impact of the Dobbs decision has already begun to manifest itself in various areas. Many states have been able to enact different policies regarding abortion following the removal of federal protection of abortion rights. Some states have chosen to enact strict abortion bans, while other states have enacted policies that provide increased protections for women seeking abortions. These policies reflect the ideological beliefs of the nation’s lawmakers. One research publication published in the Journal of Law, Medicine & Ethics indicated that the Dobbs decision was a product of ideological beliefs regarding the moral responsibility of individuals as compared to the idea of a collective welfare for those individuals (Journal of Law, Medicine & Ethics). Such a decision has significantly impacted the ability of individuals to access abortion services in various states. Beyond the legal system, the decision has created impacts upon the healthcare system and economy of the country. Many of the most disadvantaged groups within the United States have been impacted the most by the new policies regarding abortion. The connection between these religiously-influenced policy decisions and their impact upon the country’s socioeconomic groups indicates the relationship between ideology and society. Marx’s theory of ideology indicates that the alignment of religious beliefs with those of the government contribute to the perpetuation of existing socioeconomic inequalities within society. In contrast, Max Weber’s concepts of types of authority can help to explain the justifications of these policy changes made by the Supreme Court of the United States.</p>
+                    <p>Through reviewing the history, context, and the impact of the Dobbs decision, it becomes evident that there is a complex relationship between religion and society within the United States. Despite the principle of the separation of church and state within the United States Constitution, religion still has a significant role within the nation’s society. One of the first of the insights that can be gained from this research is that religion and religious influence within the nation exists on a scale beyond the beliefs of individuals. The decision by the Supreme Court of the United States within the Dobbs case is the result of the efforts of religious individuals and groups to gain power within the nation. Additionally, another insight from this research is that the separation of church and state is not a reflection of a country that has abandoned religion. Instead, the findings of this research indicate that the relationship between religion and society is undergoing transformation within the nation, rather than disappearing altogether.</p>
+                    <p>The influence of religion on the Dobbs decision was significant, but not absolute. While the decision was made within secular legal structures within the United States, the moral foundations of the decision and the social movements that led to the ruling both have foundations within religious traditions. Thus, the separation of church and state is likely a desired goal of the nation, but one that has not yet been completely attained. The Dobbs v. Jackson Women’s Health Organization case is more than a legal ruling, it is also a sociological event that demonstrates the role of religion in society. For decades, religious individuals have been actively involved in the political campaign that resulted in this ruling. Today, the ruling is a reflection of the religious and ideological divisions within American society. Finally, this ruling demonstrates how the beliefs that are inspired by religious faith can have an impact on society through the policies that are created as a result. Through the use of sociological theory and research in the field of sociology, it is clear that religion remains a significant force within American society. The ruling demonstrates the extent to which religion has adapted to modern society and its institutions. Overall, the ruling demonstrates that the relationship between religion and the state in America is a relationship of interaction and influence rather than one of separation of those two concepts.</p>
+                </div>
+            </section>
+
+            <!-- Section 6: Citations -->
+            <section id="citations" class="glass-panel p-10 sm:p-16 gs-reveal scroll-mt-24">
+                <h3 class="text-3xl md:text-4xl font-bold mb-10 text-slate-900 border-b border-pink-200 pb-4">Citations</h3>
+                <div class="space-y-6 text-slate-600 font-light text-sm leading-relaxed">
+                    <p class="pl-8 -indent-8">Ahmed, Aziza, et al. “Dobbs v. Jackson Women’s Health: Undermining Public Health, Facilitating Reproductive Coercion.” <em>Journal of Law, Medicine & Ethics</em>, vol. 51, no. 3, 2023, pp. 485–489, doi:10.1017/jme.2023.137.</p>
+                    <p class="pl-8 -indent-8">Fleck, Leonard M. “The Dobbs Decision: Can It Be Justified by Public Reason?.” <em>Cambridge quarterly of healthcare ethics : CQ : the international journal of healthcare ethics committees</em> vol. 32,3 (2023): 310-322. doi:10.1017/S0963180122000822</p>
+                    <p class="pl-8 -indent-8">Mena-Meléndez, Lucrecia, et al. “Did the Dobbs v. Jackson Decision Influence People’s Attitudes toward Abortion Legality across Abortion Circumstances and Weeks’ Gestation?” <em>Sexuality Research and Social Policy</em>, 13 Nov. 2025, doi:10.1007/s13178-025-01193-6.</p>
+                    <p class="pl-8 -indent-8">Reinbold, Jenna. “‘Religion’ at the End of Roe v. Wade.” <em>Journal of the American Academy of Religion [CARY]</em>, vol. 93, no. 1, March 2025, pp. 109–28, https://doi.org/10.1093/jaarel/lfaf047.</p>
+                    <p class="pl-8 -indent-8">American Bar Association. “Dobbs: What’s Religion Got to Do With It?” <em>ABA Section of Civil Rights and Social Justice</em>. https://www.americanbar.org/groups/crsj/resources/on-demand/dobbs-whats-religion-got-do-it/</p>
+                </div>
+            </section>
+        </div>
+
+        <footer class="mt-40 mb-12 text-center w-full">
+            <div class="inline-flex glass-panel px-8 py-3 rounded-full text-slate-500 text-[10px] sm:text-xs font-semibold tracking-widest shadow-sm">
+                Sociology of Religion &nbsp;•&nbsp; Dr. Rebecca Bartel &nbsp;•&nbsp; San Diego State University &nbsp;•&nbsp; spring 2026
+            </div>
+        </footer>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Scene Setup
+            const canvas = document.querySelector('#webgl-canvas');
+            const scene = new THREE.Scene();
+            
+            const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+            renderer.setPixelRatio(window.devicePixelRatio);
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.toneMapping = THREE.ACESFilmicToneMapping;
+
+            const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+            camera.position.z = 12;
+
+            // 2. Geometry & Materials (Pastel Glass)
+            const geometry = new THREE.TorusKnotGeometry(2.5, 0.8, 256, 64);
+            const material = new THREE.MeshPhysicalMaterial({
+                color: 0xffffff,
+                metalness: 0.1,
+                roughness: 0.15,
+                transmission: 1.0,
+                ior: 1.5,
+                thickness: 0.5,
+                specularIntensity: 1,
+                clearcoat: 1,
+                iridescence: 0.5
+            });
+
+            const mesh = new THREE.Mesh(geometry, material);
+            scene.add(mesh);
+
+            // 3. Lighting (3-Point Pastel Setup)
+            const light1 = new THREE.DirectionalLight(0xffd1dc, 2); // Pink
+            light1.position.set(5, 5, 5);
+            scene.add(light1);
+
+            const light2 = new THREE.PointLight(0xe0b0ff, 3, 20); // Purple
+            light2.position.set(-5, -3, 2);
+            scene.add(light2);
+
+            const light3 = new THREE.AmbientLight(0xffffff, 1.2);
+            scene.add(light3);
+
+            // 4. Animation Engine
+            const clock = new THREE.Clock();
+            function animate() {
+                requestAnimationFrame(animate);
+                const time = clock.getElapsedTime();
+                
+                mesh.rotation.x = time * 0.2;
+                mesh.rotation.y = time * 0.15;
+                
+                // Breathing camera effect
+                camera.position.y = Math.sin(time * 0.5) * 0.2;
+                camera.position.x = Math.cos(time * 0.3) * 0.1;
+
+                renderer.render(scene, camera);
+            }
+            animate();
+
+            // 5. Handle Resize
+            window.addEventListener('resize', () => {
+                renderer.setSize(window.innerWidth, window.innerHeight);
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+            });
+
+            // 6. GSAP Scroll Interactions
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Zoom camera as user scrolls
+            gsap.to(camera.position, {
+                z: 4,
+                scrollTrigger: {
+                    trigger: "main",
+                    start: "top top",
+                    end: "bottom bottom",
+                    scrub: 1
+                }
+            });
+
+            // Reveal text panels
+            const reveals = gsap.utils.toArray('.gs-reveal');
+            reveals.forEach(panel => {
+                gsap.fromTo(panel, 
+                    { opacity: 0, y: 50 }, 
+                    { 
+                        opacity: 1, y: 0, 
+                        duration: 1, 
+                        scrollTrigger: {
+                            trigger: panel,
+                            start: "top 85%",
+                            toggleActions: "play none none reverse"
+                        }
+                    }
+                );
+            });
+        });
+    </script>
+</body>
+</html>
